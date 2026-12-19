@@ -1,0 +1,21 @@
+# Local configuration, credentials, backups and generated test artifacts
+.env
+.env.*
+*.pem
+*.key
+*.enc
+*.pw
+*.p12
+*.pfx
+*.pxar
+*.log
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+.review-tmp-*/
+.test-tmp-*/

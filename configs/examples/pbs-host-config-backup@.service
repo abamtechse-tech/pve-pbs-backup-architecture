@@ -1,0 +1,12 @@
+[Unit]
+Description=Native encrypted PBS host configuration backup
+After=network-online.target pve-cluster.service
+Wants=network-online.target
+Requires=pve-cluster.service
+
+[Service]
+Type=oneshot
+User=root
+UMask=0077
+ExecStart=/usr/local/sbin/pbs-host-config-backup --storage example-pbs --namespace %i
+TimeoutStartSec=15min

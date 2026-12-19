@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="230" viewBox="0 0 560 230" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Backup Architecture for Proxmox VE and PBS - Optional AI Email Integration</title>
+<desc id="description">Eligible delivered emails may be analyzed by ChatGPT Dot under owner-authorized instructions. Processing and alert delivery require separate validation.</desc>
+<rect x="0" y="0" width="560" height="230" rx="0" stroke="none" fill="#ffffff"/>
+<rect x="130" y="10" width="300" height="42" rx="6" stroke="#6488bc" fill="#edf3fa"/>
+<text x="280" y="36" text-anchor="middle" font-size="14" font-weight="600" fill="#26364a">Backup Email Notification</text>
+<path d="M280 52 V72 M275 66 L280 72 L285 66" stroke="#6488bc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="130" y="72" width="300" height="42" rx="6" stroke="#9370b4" fill="#f3edf8"/>
+<text x="280" y="98" text-anchor="middle" font-size="15" font-weight="600" fill="#26364a">ChatGPT Dot (optional)</text>
+<path d="M280 114 V142 H95 V164 M280 142 V164 M280 142 H465 V164" stroke="#9370b4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="10" y="164" width="170" height="50" rx="6" stroke="#16836e" fill="#eaf6f0"/>
+<text x="95" y="194" text-anchor="middle" font-size="14" font-weight="600" fill="#26364a">Possible analysis</text>
+<rect x="195" y="164" width="170" height="50" rx="6" stroke="#16836e" fill="#eaf6f0"/>
+<text x="280" y="194" text-anchor="middle" font-size="14" font-weight="600" fill="#26364a">Optional summary</text>
+<rect x="380" y="164" width="170" height="50" rx="6" stroke="#16836e" fill="#eaf6f0"/>
+<text x="465" y="194" text-anchor="middle" font-size="14" font-weight="600" fill="#26364a">Optional alerts</text>
+</svg>

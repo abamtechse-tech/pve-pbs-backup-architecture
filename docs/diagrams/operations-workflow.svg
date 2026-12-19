@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="325" viewBox="0 0 640 325" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Backup Architecture for Proxmox VE and PBS - Operations Workflow</title>
+<desc id="description">The scheduled backup on PVE A runs its job-end host configuration hook. A matching completion notification requests PVE B when delivered and accepted. PBS independently verifies new backups and schedules pruning, verification, and garbage collection.</desc>
+<rect x="0" y="0" width="640" height="325" rx="0" stroke="none" fill="#ffffff"/>
+<rect x="10" y="12" width="300" height="301" rx="8" stroke="#6488bc" fill="#f7f9fc"/>
+<rect x="330" y="12" width="300" height="301" rx="8" stroke="#16836e" fill="#f5faf8"/>
+<text x="160" y="35" text-anchor="middle" font-size="15" font-weight="600" fill="#26364a">PVE Backup Workflow</text>
+<text x="480" y="35" text-anchor="middle" font-size="15" font-weight="600" fill="#26364a">PBS Maintenance</text>
+<rect x="35" y="48" width="250" height="40" rx="5" stroke="#6488bc" fill="#e8eff8"/>
+<text x="160" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="#26364a">Native Scheduler</text>
+<text x="160" y="79" text-anchor="middle" font-size="10" font-weight="400" fill="#26364a">Daily backup</text>
+<path d="M160 88 V102 M156 98 L160 102 L164 98" stroke="#6488bc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="35" y="102" width="250" height="40" rx="5" stroke="#6488bc" fill="#e8eff8"/>
+<text x="160" y="118" text-anchor="middle" font-size="12" font-weight="600" fill="#26364a">PVE A</text>
+<text x="160" y="133" text-anchor="middle" font-size="10" font-weight="400" fill="#26364a">VM / CT Backup</text>
+<path d="M160 142 V156 M156 152 L160 156 L164 152" stroke="#6488bc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="35" y="156" width="250" height="40" rx="5" stroke="#6488bc" fill="#e8eff8"/>
+<text x="160" y="172" text-anchor="middle" font-size="12" font-weight="600" fill="#26364a">Custom Job-end Hook</text>
+<text x="160" y="187" text-anchor="middle" font-size="10" font-weight="400" fill="#26364a">Host Configuration Backup</text>
+<path d="M160 196 V210 M156 206 L160 210 L164 206" stroke="#6488bc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="35" y="210" width="250" height="40" rx="5" stroke="#6488bc" fill="#e8eff8"/>
+<text x="160" y="226" text-anchor="middle" font-size="12" font-weight="600" fill="#26364a">Completion Webhook</text>
+<text x="160" y="241" text-anchor="middle" font-size="10" font-weight="400" fill="#26364a">Requires delivery and acceptance</text>
+<path d="M160 250 V264 M156 260 L160 264 L164 260" stroke="#6488bc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="35" y="264" width="250" height="40" rx="5" stroke="#6488bc" fill="#e8eff8"/>
+<text x="160" y="280" text-anchor="middle" font-size="12" font-weight="600" fill="#26364a">PVE B</text>
+<text x="160" y="295" text-anchor="middle" font-size="10" font-weight="400" fill="#26364a">VM / CT Backup</text>
+<rect x="350" y="48" width="260" height="52" rx="5" stroke="#16836e" fill="#e6f4ed"/>
+<text x="480" y="69" text-anchor="middle" font-size="13" font-weight="600" fill="#26364a">Verify New</text>
+<text x="480" y="87" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">After each new snapshot</text>
+<rect x="350" y="113" width="260" height="52" rx="5" stroke="#16836e" fill="#e6f4ed"/>
+<text x="480" y="134" text-anchor="middle" font-size="13" font-weight="600" fill="#26364a">Prune</text>
+<text x="480" y="152" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">Daily retention policy</text>
+<rect x="350" y="178" width="260" height="52" rx="5" stroke="#16836e" fill="#e6f4ed"/>
+<text x="480" y="199" text-anchor="middle" font-size="13" font-weight="600" fill="#26364a">Verification</text>
+<text x="480" y="217" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">Monday - Saturday</text>
+<rect x="350" y="243" width="260" height="52" rx="5" stroke="#16836e" fill="#e6f4ed"/>
+<text x="480" y="264" text-anchor="middle" font-size="13" font-weight="600" fill="#26364a">Garbage Collection</text>
+<text x="480" y="282" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">Sunday</text>
+</svg>

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+[ "${1:-}" = job-end ] || exit 0
+if [ "${STOREID:-}" != example-pbs ]; then
+    printf '%s\n' 'Host configuration backup: missing or unexpected backup storage; refusing to run.' >&2
+    exit 1
+fi
+exec /usr/bin/systemctl start pbs-host-config-backup@source-a.service

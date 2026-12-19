@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="570" viewBox="0 0 820 570" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Backup Architecture for Proxmox VE and PBS - System Architecture</title>
+<desc id="description">Two logical Proxmox VE sources use a scheduled backup and a completion webhook that must be delivered and accepted. Encrypted backups enter separate PBS namespaces on dedicated persistent storage. PBS independently verifies, prunes and garbage collects data, and supports recovery. Operational alerts use authenticated SMTP, with optional owner-authorized Dot analysis.</desc>
+<rect x="0" y="0" width="820" height="570" rx="0" stroke="none" fill="#ffffff" />
+<rect x="10" y="36" width="222" height="135" rx="8" stroke="#426fa7" fill="#f5f8fd" />
+<rect x="10" y="36" width="222" height="31" rx="8" stroke="none" fill="#e3edf8" />
+<text x="121" y="56" text-anchor="middle" font-size="15" font-weight="600" fill="#26364a">Proxmox VE - A</text>
+<rect x="23" y="77" width="196" height="27" rx="4" stroke="none" fill="#e8f0fa" />
+<text x="121" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#26364a">Daily Backup Schedule</text>
+<text x="121" y="121" text-anchor="middle" font-size="12" font-weight="400" fill="#26364a">VZDump - VMs / CTs</text>
+<text x="121" y="142" text-anchor="middle" font-size="12" font-weight="400" fill="#26364a">Custom Job-end Hook</text>
+<text x="121" y="158" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">Host Config - PBS Client</text>
+<rect x="326" y="36" width="222" height="135" rx="8" stroke="#426fa7" fill="#f5f8fd" />
+<rect x="326" y="36" width="222" height="31" rx="8" stroke="none" fill="#e3edf8" />
+<text x="437" y="56" text-anchor="middle" font-size="15" font-weight="600" fill="#26364a">Proxmox VE - B</text>
+<rect x="339" y="77" width="196" height="27" rx="4" stroke="none" fill="#e8f0fa" />
+<text x="437" y="95" text-anchor="middle" font-size="12" font-weight="600" fill="#26364a">Triggered Backup Job</text>
+<text x="437" y="124" text-anchor="middle" font-size="12" font-weight="400" fill="#26364a">VZDump - VMs / CTs</text>
+<text x="437" y="145" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">No separate daily schedule</text>
+<path d="M232 100 H326 M319 95 L326 100 L319 105" fill="none" stroke="#426fa7" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="279" y="78" text-anchor="middle" font-size="10" font-weight="400" fill="#26364a">Completion</text>
+<text x="279" y="90" text-anchor="middle" font-size="10" font-weight="400" fill="#26364a">Webhook</text>
+<path d="M121 171 V232 M116 225 L121 232 L126 225" fill="none" stroke="#16836e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="131" y="199" text-anchor="start" font-size="11" font-weight="400" fill="#26364a">Encrypted</text>
+<text x="131" y="212" text-anchor="start" font-size="11" font-weight="400" fill="#26364a">backups</text>
+<path d="M437 171 V232 M432 225 L437 232 L442 225" fill="none" stroke="#16836e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="447" y="199" text-anchor="start" font-size="11" font-weight="400" fill="#26364a">Encrypted</text>
+<text x="447" y="212" text-anchor="start" font-size="11" font-weight="400" fill="#26364a">backups</text>
+<rect x="10" y="232" width="538" height="218" rx="9" stroke="#16836e" fill="#f3fbf8" />
+<rect x="10" y="232" width="538" height="34" rx="8" stroke="none" fill="#dcefe8" />
+<text x="279" y="254" text-anchor="middle" font-size="16" font-weight="600" fill="#26364a">Proxmox Backup Server</text>
+<rect x="23" y="278" width="512" height="76" rx="5" stroke="#6ea895" fill="#f4faf7" />
+<text x="279" y="296" text-anchor="middle" font-size="13" font-weight="600" fill="#26364a">Datastore</text>
+<rect x="36" y="305" width="235" height="24" rx="4" stroke="none" fill="#dcefe8" />
+<text x="153.5" y="321" text-anchor="middle" font-size="12" font-weight="400" fill="#26364a">Namespace A</text>
+<rect x="287" y="305" width="235" height="24" rx="4" stroke="none" fill="#dcefe8" />
+<text x="404.5" y="321" text-anchor="middle" font-size="12" font-weight="400" fill="#26364a">Namespace B</text>
+<text x="279" y="345" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">Backup Snapshots - Deduplicated Chunks</text>
+<text x="23" y="374" text-anchor="start" font-size="10" font-weight="600" fill="#26364a">NATIVE PBS MAINTENANCE</text>
+<rect x="23" y="384" width="122" height="49" rx="5" stroke="#8dbbaa" fill="#e7f5ef" />
+<text x="84" y="404" text-anchor="middle" font-size="12" font-weight="600" fill="#26364a">Verify New</text>
+<text x="84" y="419" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">Per snapshot</text>
+<rect x="153" y="384" width="122" height="49" rx="5" stroke="#8dbbaa" fill="#e7f5ef" />
+<text x="214" y="404" text-anchor="middle" font-size="12" font-weight="600" fill="#26364a">Verification</text>
+<text x="214" y="419" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">Scheduled</text>
+<rect x="283" y="384" width="122" height="49" rx="5" stroke="#8dbbaa" fill="#e7f5ef" />
+<text x="344" y="404" text-anchor="middle" font-size="12" font-weight="600" fill="#26364a">Prune</text>
+<text x="344" y="419" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">Retention policy</text>
+<rect x="413" y="384" width="122" height="49" rx="5" stroke="#8dbbaa" fill="#e7f5ef" />
+<text x="474" y="404" text-anchor="middle" font-size="12" font-weight="600" fill="#26364a">Garbage</text>
+<text x="474" y="419" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">Collection</text>
+<path d="M136 450 V485 M131 478 L136 485 L141 478 M131 457 L136 450 L141 457" fill="none" stroke="#16836e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="10" y="485" width="251" height="63" rx="6" stroke="#16836e" fill="#e4f3ed" />
+<text x="135.5" y="510" text-anchor="middle" font-size="13" font-weight="600" fill="#26364a">Dedicated Backup Storage</text>
+<text x="135.5" y="528" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">Separate persistent filesystem</text>
+<path d="M426 450 V485 M421 478 L426 485 L431 478" fill="none" stroke="#16836e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="300" y="485" width="248" height="63" rx="6" stroke="#16836e" fill="#edf7f3" />
+<text x="424" y="507" text-anchor="middle" font-size="13" font-weight="600" fill="#26364a">Restore &amp; Recovery</text>
+<text x="424" y="523" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">Original or isolated target</text>
+<text x="424" y="538" text-anchor="middle" font-size="10" font-weight="400" fill="#26364a">Original recovery key</text>
+<path d="M121 36 V15 H578 V309 H548 M437 36 V15 M578 102 H605 M598 97 L605 102 L598 107" fill="none" stroke="#865da8" stroke-width="1.7" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="605" y="69" width="205" height="66" rx="7" stroke="#865da8" fill="#f5effa" />
+<text x="707.5" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="#26364a">Native Notifications</text>
+<text x="707.5" y="113" text-anchor="middle" font-size="12" font-weight="400" fill="#26364a">PVE &amp; PBS results</text>
+<path d="M707 135 V184 M702 177 L707 184 L712 177" fill="none" stroke="#865da8" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="605" y="184" width="205" height="85" rx="7" stroke="#865da8" fill="#f5effa" />
+<text x="707.5" y="210" text-anchor="middle" font-size="14" font-weight="600" fill="#26364a">SMTP Relay</text>
+<text x="707.5" y="230" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">Warning - Error - Unknown</text>
+<text x="707.5" y="249" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">Authenticated delivery</text>
+<path d="M707 269 V320 M702 313 L707 320 L712 313" fill="none" stroke="#865da8" stroke-width="1.7" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="605" y="320" width="205" height="94" rx="7" stroke="#865da8" fill="#faf7fd" stroke-dasharray="5 4"/>
+<text x="707.5" y="344" text-anchor="middle" font-size="14" font-weight="600" fill="#26364a">ChatGPT Dot</text>
+<text x="707.5" y="364" text-anchor="middle" font-size="12" font-weight="400" fill="#26364a">Email Reception</text>
+<text x="707.5" y="381" text-anchor="middle" font-size="11" font-weight="400" fill="#26364a">Optional analysis</text>
+<text x="707.5" y="400" text-anchor="middle" font-size="10" font-weight="400" fill="#26364a">Optional</text>
+<path d="M613 481 H640" fill="none" stroke="#426fa7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="649" y="485" text-anchor="start" font-size="11" font-weight="400" fill="#26364a">Execution trigger</text>
+<path d="M613 503 H640" fill="none" stroke="#16836e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="649" y="507" text-anchor="start" font-size="11" font-weight="400" fill="#26364a">Backup / recovery</text>
+<path d="M613 525 H640" fill="none" stroke="#865da8" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="649" y="529" text-anchor="start" font-size="11" font-weight="400" fill="#26364a">Notifications</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Backup Architecture for Proxmox VE and PBS - Datastore and Namespaces</title>
+<desc id="description">Each Proxmox VE source sends encrypted backups using a dedicated token and separate key to its own namespace in one PBS datastore. The datastore manages a shared chunk store with native deduplication and compression; separate encryption keys may limit cross-source deduplication.</desc>
+<rect x="0" y="0" width="600" height="380" rx="0" stroke="none" fill="#ffffff"/>
+<rect x="12" y="10" width="278" height="82" rx="6" stroke="#426fa7" fill="#f2f6fc"/>
+<text x="151" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#26364a">Proxmox VE A</text>
+<text x="151" y="56" text-anchor="middle" font-size="13" font-weight="400" fill="#26364a">Dedicated API Token</text>
+<text x="151" y="76" text-anchor="middle" font-size="13" font-weight="400" fill="#26364a">Encryption Key A</text>
+<rect x="310" y="10" width="278" height="82" rx="6" stroke="#426fa7" fill="#f2f6fc"/>
+<text x="449" y="34" text-anchor="middle" font-size="16" font-weight="600" fill="#26364a">Proxmox VE B</text>
+<text x="449" y="56" text-anchor="middle" font-size="13" font-weight="400" fill="#26364a">Dedicated API Token</text>
+<text x="449" y="76" text-anchor="middle" font-size="13" font-weight="400" fill="#26364a">Encryption Key B</text>
+<path d="M151 92 V104 M151 125 V158 M145 151 L151 158 L157 151" stroke="#16836e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M449 92 V104 M449 125 V158 M443 151 L449 158 L455 151" stroke="#16836e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="151" y="118" text-anchor="middle" font-size="12" font-weight="400" fill="#26364a">Encrypted Backup</text>
+<text x="449" y="118" text-anchor="middle" font-size="12" font-weight="400" fill="#26364a">Encrypted Backup</text>
+<rect x="12" y="158" width="576" height="210" rx="8" stroke="#16836e" fill="#f3faf7"/>
+<text x="300" y="185" text-anchor="middle" font-size="17" font-weight="600" fill="#26364a">PBS Datastore</text>
+<rect x="24" y="200" width="266" height="67" rx="6" stroke="#16836e" fill="#e5f3ed"/>
+<text x="157" y="226" text-anchor="middle" font-size="15" font-weight="600" fill="#26364a">Namespace A</text>
+<text x="157" y="246" text-anchor="middle" font-size="12" font-weight="400" fill="#26364a">Backup Groups &amp; Snapshots</text>
+<rect x="310" y="200" width="266" height="67" rx="6" stroke="#16836e" fill="#e5f3ed"/>
+<text x="443" y="226" text-anchor="middle" font-size="15" font-weight="600" fill="#26364a">Namespace B</text>
+<text x="443" y="246" text-anchor="middle" font-size="12" font-weight="400" fill="#26364a">Backup Groups &amp; Snapshots</text>
+<path d="M157 267 V294 M443 267 V294" stroke="#16836e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="24" y="294" width="552" height="60" rx="6" stroke="#16836e" fill="#eaf6f0"/>
+<text x="300" y="319" text-anchor="middle" font-size="15" font-weight="600" fill="#26364a">Shared Chunk Store</text>
+<text x="300" y="338" text-anchor="middle" font-size="12" font-weight="400" fill="#26364a">Deduplication &amp; Compression</text>
+</svg>
